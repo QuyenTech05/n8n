@@ -1,15 +1,15 @@
 # AI Invoice Processing System
 
-Hệ thống tự động trích xuất thông tin hóa đơn PDF bằng mô hình ngôn ngữ lớn (LLM), sử dụng n8n để điều phối workflow, Ollama để chạy mô hình AI và PostgreSQL để chuẩn bị lưu trữ dữ liệu có cấu trúc.
+Hệ thống tự động trích xuất thông tin hóa đơn PDF bằng mô hình ngôn ngữ lớn (LLM), sử dụng n8n để điều phối workflow, Google Gemini Cloud API để xử lý bằng mô hình AI và PostgreSQL để chuẩn bị lưu trữ dữ liệu có cấu trúc.
 
 ## 1. Tính năng
 
 - Tiếp nhận hóa đơn PDF thông qua REST API (Webhook).
 - Trích xuất văn bản từ PDF có lớp văn bản.
-- Sử dụng mô hình Qwen2.5 3B để chuyển nội dung hóa đơn thành JSON có cấu trúc.
+- Sử dụng Google Gemini để chuyển nội dung hóa đơn thành JSON có cấu trúc.
 - Chuẩn hóa kết quả AI bằng JSON parser.
 - Khởi tạo bảng hóa đơn trong PostgreSQL.
-- Chạy mô hình cục bộ thông qua Ollama, không yêu cầu API key của dịch vụ LLM thương mại.
+- Gọi Gemini Cloud API trực tiếp từ n8n, sử dụng API key được lưu trong n8n Credentials. Không cần GPU hoặc máy chủ inference riêng.
 
 ## 2. Kiến trúc hệ thống
 
@@ -18,7 +18,7 @@ flowchart TD
     A[Client / PDF] -->|POST multipart/form-data| B[n8n Webhook]
     B --> C[Extract from File]
     C -->|Text| D[Basic LLM Chain]
-    E[Ollama - Qwen2.5 3B] -.-> D
+    E[Google Gemini Cloud API] -.->|AI language model| D
     D -->|JSON text| F[Edit Fields - JSON.parse]
     F --> G[PostgreSQL - CREATE TABLE]
     G --> H[Respond to Webhook]
@@ -28,7 +28,7 @@ flowchart TD
 | --- | --- | --- |
 | Workflow orchestration | n8n | Điều phối các bước xử lý hóa đơn |
 | Document extraction | Extract from File | Trích xuất nội dung văn bản PDF |
-| AI extraction | Ollama, Qwen2.5 3B | Nhận diện và cấu trúc hóa thông tin hóa đơn |
+| AI extraction | Google Gemini Cloud API | Nhận diện và cấu trúc hóa thông tin hóa đơn |
 | Data transformation | JavaScript | Phân tích chuỗi JSON do LLM sinh ra |
 | Database | PostgreSQL 16 | Quản lý dữ liệu hóa đơn |
 | Database UI | Adminer | Kiểm tra dữ liệu PostgreSQL (cấu hình Docker đầy đủ) |
@@ -61,16 +61,11 @@ ai-invoice-processing/
 ### Yêu cầu
 
 - Docker và Docker Compose v2.
-- Ollama đang chạy trên máy host hoặc một máy chủ mà n8n có thể truy cập.
-- Mô hình `qwen2.5:3b`.
+- Kết nối Internet từ n8n đến Google Gemini API.
+- Gemini API key từ [Google AI Studio](https://aistudio.google.com/apikey).
+- Mô hình Gemini hỗ trợ sinh văn bản. Workflow mặc định chọn `models/gemini-3.6-flash`; có thể thay đổi trong node Google Gemini Chat Model theo danh sách mô hình khả dụng của tài khoản.
 
-Sau khi cài đặt Ollama, tải mô hình:
-
-```bash
-ollama pull qwen2.5:3b
-```
-
-Đảm bảo Ollama đang phục vụ API và container n8n có thể truy cập địa chỉ của Ollama (mặc định cổng `11434`). Nếu chạy Ollama trên host Linux, cần cấu hình địa chỉ lắng nghe và đường kết nối từ container phù hợp với môi trường triển khai.
+API key được thiết lập trong n8n Credentials, không ghi vào workflow JSON, `.env.example` hoặc Git. Văn bản trích xuất từ hóa đơn được gửi đến dịch vụ Gemini của Google để xử lý. Hạn mức và chi phí phụ thuộc vào mô hình và gói API đang sử dụng.
 
 Từ thư mục dự án, tạo file cấu hình nếu chưa có:
 
@@ -110,7 +105,7 @@ Chọn một trong hai cách triển khai. Kiểm tra các cổng trên chưa đ
 ### Import workflow
 
 1. Mở giao diện n8n và import `workflow/workflow.json`.
-2. Thiết lập lại credential cho node **Ollama Chat Model**, trỏ đến Ollama API có thể truy cập từ n8n. Chọn `qwen2.5:3b`.
+2. Mở node **Google Gemini Chat Model**, tạo hoặc chọn credential **Google Gemini(PaLM) API**, nhập API key và chọn mô hình Gemini (`models/gemini-3.6-flash` theo mặc định). Giữ kết nối `AI Language Model` với node Basic LLM Chain.
 3. Thiết lập credential cho node **Execute a SQL query** theo cách triển khai đã chọn.
 4. Lưu và kích hoạt/publish workflow để sử dụng production webhook.
 
@@ -180,6 +175,8 @@ PostgreSQL thực thi schema tự động khi khởi tạo volume dữ liệu m�
 - Cần bổ sung kiểm tra JSON schema, đối chiếu tổng tiền, xử lý trùng hóa đơn và lỗi đầu vào trước khi triển khai production.
 
 ## 8. Hình ảnh minh họa
+
+Các ảnh dưới đây là minh họa từ phiên bản workflow trước khi chuyển sang Gemini Cloud API. Sơ đồ ở mục 2 phản ánh cấu hình hiện tại.
 
 ![Workflow n8n](screenshots/workflow.png)
 

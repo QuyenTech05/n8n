@@ -35,7 +35,7 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=Extract the following invoice.\n\nReturn ONLY valid JSON.\n\nRequired JSON format:\n\n{\n  \"vendor\": \"\",\n  \"invoice_number\": \"\",\n  \"invoice_date\": \"\",\n  \"currency\": \"\",\n  \"total\": 0,\n  \"items\": []\n}\n\nInvoice:\n\n{{ $json.text }}",
+        "text": "=Extract the following invoice.\n\nReturn ONLY a valid JSON object. Do not use Markdown or code fences.\n\nRequired JSON format:\n\n{\n  \"vendor\": \"\",\n  \"invoice_number\": \"\",\n  \"invoice_date\": \"\",\n  \"currency\": \"\",\n  \"total\": 0,\n  \"items\": []\n}\n\nInvoice:\n\n{{ $json.text }}",
         "messages": {
           "messageValues": []
         },
@@ -52,23 +52,17 @@
     },
     {
       "parameters": {
-        "model": "qwen2.5:3b",
+        "modelName": "models/gemini-3.6-flash",
         "options": {}
       },
-      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1,
       "position": [
         416,
         176
       ],
       "id": "62ee2bbb-1e6a-4a7f-8ed2-325fa973deec",
-      "name": "Ollama Chat Model",
-      "credentials": {
-        "ollamaApi": {
-          "id": "P13NFToAF52XYUlR",
-          "name": "Ollama account"
-        }
-      }
+      "name": "Google Gemini Chat Model"
     },
     {
       "parameters": {
@@ -88,7 +82,7 @@
     {
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "={{ JSON.parse($json.text) }}\n",
+        "jsonOutput": "={{ JSON.parse($json.text.trim().replace(/^```(?:json)?\\s*/i, \"\").replace(/\\s*```$/, \"\")) }}\n",
         "options": {}
       },
       "type": "n8n-nodes-base.set",
@@ -146,17 +140,6 @@
         ]
       ]
     },
-    "Ollama Chat Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Basic LLM Chain",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Basic LLM Chain": {
       "main": [
         [
@@ -189,6 +172,17 @@
           }
         ]
       ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -199,7 +193,7 @@
   },
   "versionId": "747e63e7-cadc-4a78-9d65-c7a705816746",
   "meta": {
-    "templateCredsSetupCompleted": true,
+    "templateCredsSetupCompleted": false,
     "instanceId": "e64496b82fd4151ad602f302505edf0e5d4b9cf4dbd34439da761c232b97a4bc"
   },
   "nodeGroups": [],
