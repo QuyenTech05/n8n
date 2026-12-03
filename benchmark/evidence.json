@@ -1,0 +1,407 @@
+[
+  {
+    "execution_id": 28,
+    "source": "fresh",
+    "status": "success",
+    "filename": "invoice.pdf",
+    "model": "models/gemini-3-flash-preview",
+    "prompt_sha256": "3cdc58444ff80b30600325563bd5ebebe2410677c8c237795b578c8266ad132c",
+    "text_sha256": "d27acdf29f8031c54db76f4c6034081af5b907f04cdbf6f1f20c80a2628c2b3b",
+    "pdf_pages": 1,
+    "pdf_text_characters": 1122,
+    "pdf_extraction_ms": 2410,
+    "model_ms": 4669,
+    "workflow_ms": 9088,
+    "started_at_utc": "2026-12-03 09:50:55.739",
+    "extracted": {
+      "vendor": "Nova Tech Store Ltd.",
+      "invoice_number": "#INV-2026-0842",
+      "invoice_date": "August 03, 2026",
+      "currency": "USD",
+      "total": 271.11,
+      "items": [
+        {
+          "description": "Wireless Noise-Canceling Headphones",
+          "sku": "NVT-NC-200",
+          "quantity": 1,
+          "unit_price": 149.99,
+          "total": 149.99
+        },
+        {
+          "description": "Ergonomic Mechanical Keyboard",
+          "sku": "NVT-KB-88",
+          "quantity": 1,
+          "unit_price": 89.5,
+          "total": 89.5
+        },
+        {
+          "description": "Braided USB-C Fast Charging Cable (2m)",
+          "sku": "NVT-CAB-02",
+          "quantity": 2,
+          "unit_price": 12,
+          "total": 24
+        }
+      ]
+    },
+    "stored": {
+      "id": 1,
+      "vendor": "Nova Tech Store Ltd.",
+      "invoice_number": "#INV-2026-0842",
+      "invoice_date": "2026-08-03",
+      "currency": "USD",
+      "total": "271.11",
+      "items": [
+        {
+          "sku": "NVT-NC-200",
+          "total": 149.99,
+          "quantity": 1,
+          "unit_price": 149.99,
+          "description": "Wireless Noise-Canceling Headphones"
+        },
+        {
+          "sku": "NVT-KB-88",
+          "total": 89.5,
+          "quantity": 1,
+          "unit_price": 89.5,
+          "description": "Ergonomic Mechanical Keyboard"
+        },
+        {
+          "sku": "NVT-CAB-02",
+          "total": 24,
+          "quantity": 2,
+          "unit_price": 12,
+          "description": "Braided USB-C Fast Charging Cable (2m)"
+        }
+      ],
+      "created_at": "2026-12-03T09:51:04.791Z"
+    },
+    "http_status": 200,
+    "http_elapsed_seconds": 15.04125,
+    "http_response": {
+      "id": 1,
+      "vendor": "Nova Tech Store Ltd.",
+      "invoice_number": "#INV-2026-0842",
+      "invoice_date": "2026-08-03",
+      "currency": "USD",
+      "total": "271.11",
+      "items": [
+        {
+          "sku": "NVT-NC-200",
+          "total": 149.99,
+          "quantity": 1,
+          "unit_price": 149.99,
+          "description": "Wireless Noise-Canceling Headphones"
+        },
+        {
+          "sku": "NVT-KB-88",
+          "total": 89.5,
+          "quantity": 1,
+          "unit_price": 89.5,
+          "description": "Ergonomic Mechanical Keyboard"
+        },
+        {
+          "sku": "NVT-CAB-02",
+          "total": 24,
+          "quantity": 2,
+          "unit_price": 12,
+          "description": "Braided USB-C Fast Charging Cable (2m)"
+        }
+      ],
+      "created_at": "2026-12-03T09:51:04.791Z"
+    },
+    "file": "invoices/invoice.pdf",
+    "file_sha256": "395927cf50c3eeb6ab1454a03050dacaf840fa6be6de78a98af30685b22b2919"
+  },
+  {
+    "execution_id": 29,
+    "source": "fresh",
+    "status": "error",
+    "filename": "invoice3.pdf",
+    "model": "models/gemini-3-flash-preview",
+    "prompt_sha256": "3cdc58444ff80b30600325563bd5ebebe2410677c8c237795b578c8266ad132c",
+    "text_sha256": "68d8d8d32f365e7f6a7fae0f5d1b44854ee2fb16fbea31718b76c514cd29a5da",
+    "pdf_pages": 1,
+    "pdf_text_characters": 900,
+    "pdf_extraction_ms": 53,
+    "model_ms": 441,
+    "workflow_ms": 666,
+    "started_at_utc": "2026-12-03 09:51:28.263",
+    "extracted": null,
+    "stored": null,
+    "http_status": 500,
+    "http_elapsed_seconds": 0.840885,
+    "http_response": {
+      "message": "Error in workflow"
+    },
+    "error": "Gemini 429: daily free-tier request quota exceeded (20 requests/day for gemini-3-flash); webhook HTTP 500.",
+    "file": "invoice3.pdf",
+    "file_sha256": "bfbada88e3b3767474ff46af3a308c00c524b93eb5c99d75edf18c49b551d837"
+  },
+  {
+    "execution_id": 30,
+    "source": "fresh",
+    "status": "error",
+    "filename": "invoice4.pdf",
+    "model": "models/gemini-3-flash-preview",
+    "prompt_sha256": "3cdc58444ff80b30600325563bd5ebebe2410677c8c237795b578c8266ad132c",
+    "text_sha256": "bb3b692be5110054da252e6b5d129a9043883180c28026c73dad6c476b31443f",
+    "pdf_pages": 1,
+    "pdf_text_characters": 705,
+    "pdf_extraction_ms": 35,
+    "model_ms": 377,
+    "workflow_ms": 497,
+    "started_at_utc": "2026-12-03 09:51:29.133",
+    "extracted": null,
+    "stored": null,
+    "http_status": 500,
+    "http_elapsed_seconds": 0.716217,
+    "http_response": {
+      "message": "Error in workflow"
+    },
+    "error": "Gemini 429: daily free-tier request quota exceeded (20 requests/day for gemini-3-flash); webhook HTTP 500.",
+    "file": "invoice4.pdf",
+    "file_sha256": "dfb12dd786fc00f6c1f8fed5c7460572c889566a121941945678eb817340d755"
+  },
+  {
+    "execution_id": 27,
+    "source": "historical",
+    "status": "success",
+    "filename": "invoice3.pdf",
+    "model": "models/gemini-3-flash-preview",
+    "prompt_sha256": "3cdc58444ff80b30600325563bd5ebebe2410677c8c237795b578c8266ad132c",
+    "text_sha256": "68d8d8d32f365e7f6a7fae0f5d1b44854ee2fb16fbea31718b76c514cd29a5da",
+    "pdf_pages": 1,
+    "pdf_text_characters": 900,
+    "pdf_extraction_ms": 25,
+    "model_ms": 10616,
+    "workflow_ms": 10865,
+    "started_at_utc": "2026-12-03 08:53:26.430",
+    "extracted": {
+      "vendor": "Sample Company Ltd",
+      "invoice_number": "SAMPLE-0042",
+      "invoice_date": "1 November 2026",
+      "currency": "USD",
+      "total": 7168.78,
+      "items": [
+        {
+          "description": "Website design, home and pricing pages",
+          "quantity": 1,
+          "unit_price": 1800,
+          "amount": 1800
+        },
+        {
+          "description": "Development, per hour",
+          "quantity": 32,
+          "unit_price": 85,
+          "amount": 2720
+        },
+        {
+          "description": "Stock photos, license for 12 images",
+          "quantity": 12,
+          "unit_price": 9.5,
+          "amount": 114
+        },
+        {
+          "description": "Copywriting, per page",
+          "quantity": 6,
+          "unit_price": 120,
+          "amount": 720
+        },
+        {
+          "description": "Hosting, 12 months",
+          "quantity": 1,
+          "unit_price": 240,
+          "amount": 240
+        },
+        {
+          "description": "Domain name, 1 year",
+          "quantity": 2,
+          "unit_price": 14.99,
+          "amount": 29.98
+        },
+        {
+          "description": "Training session, half day",
+          "quantity": 1,
+          "unit_price": 350,
+          "amount": 350
+        }
+      ]
+    },
+    "stored": {
+      "id": 1,
+      "vendor": "Sample Company Ltd",
+      "invoice_number": "SAMPLE-0042",
+      "invoice_date": "2026-11-01",
+      "currency": "USD",
+      "total": "7168.78",
+      "items": [
+        {
+          "amount": 1800,
+          "quantity": 1,
+          "unit_price": 1800,
+          "description": "Website design, home and pricing pages"
+        },
+        {
+          "amount": 2720,
+          "quantity": 32,
+          "unit_price": 85,
+          "description": "Development, per hour"
+        },
+        {
+          "amount": 114,
+          "quantity": 12,
+          "unit_price": 9.5,
+          "description": "Stock photos, license for 12 images"
+        },
+        {
+          "amount": 720,
+          "quantity": 6,
+          "unit_price": 120,
+          "description": "Copywriting, per page"
+        },
+        {
+          "amount": 240,
+          "quantity": 1,
+          "unit_price": 240,
+          "description": "Hosting, 12 months"
+        },
+        {
+          "amount": 29.98,
+          "quantity": 2,
+          "unit_price": 14.99,
+          "description": "Domain name, 1 year"
+        },
+        {
+          "amount": 350,
+          "quantity": 1,
+          "unit_price": 350,
+          "description": "Training session, half day"
+        }
+      ],
+      "created_at": "2026-12-03T08:43:58.513Z"
+    },
+    "file": "invoice3.pdf",
+    "file_sha256": "bfbada88e3b3767474ff46af3a308c00c524b93eb5c99d75edf18c49b551d837"
+  },
+  {
+    "execution_id": 19,
+    "source": "historical",
+    "status": "success",
+    "filename": "invoice4.pdf",
+    "model": "models/gemini-3-flash-preview",
+    "prompt_sha256": "3cdc58444ff80b30600325563bd5ebebe2410677c8c237795b578c8266ad132c",
+    "text_sha256": "bb3b692be5110054da252e6b5d129a9043883180c28026c73dad6c476b31443f",
+    "pdf_pages": 1,
+    "pdf_text_characters": 705,
+    "pdf_extraction_ms": 33,
+    "model_ms": 16314,
+    "workflow_ms": 16524,
+    "started_at_utc": "2026-12-03 08:47:35.641",
+    "extracted": {
+      "vendor": "Lorem ipsum",
+      "invoice_number": "30984162",
+      "invoice_date": "MARCH 11, 2024",
+      "currency": "USD",
+      "total": 1552837.5,
+      "items": [
+        {
+          "description": "Lorem ipsum dolor sit amet",
+          "quantity": 25,
+          "unit_price": 4500,
+          "total": 112500
+        },
+        {
+          "description": "Lorem ipsum dolor sit amet",
+          "quantity": 40,
+          "unit_price": 3700,
+          "total": 148000
+        },
+        {
+          "description": "Lorem ipsum dolor sit amet",
+          "quantity": 6,
+          "unit_price": 54000,
+          "total": 324000
+        },
+        {
+          "description": "Lorem ipsum dolor sit amet",
+          "quantity": 2,
+          "unit_price": 120000,
+          "total": 240000
+        },
+        {
+          "description": "Lorem ipsum dolor sit amet",
+          "quantity": 500,
+          "unit_price": 300,
+          "total": 150000
+        },
+        {
+          "description": "Lorem ipsum dolor sit amet",
+          "quantity": 95,
+          "unit_price": 3250,
+          "total": 308750
+        },
+        {
+          "description": "Lorem ipsum dolor sit amet",
+          "quantity": 30,
+          "unit_price": 1900,
+          "total": 57000
+        }
+      ]
+    },
+    "stored": {
+      "id": 4,
+      "vendor": "Lorem ipsum",
+      "invoice_number": "30984162",
+      "invoice_date": "2024-03-11",
+      "currency": "USD",
+      "total": "1552837.50",
+      "items": [
+        {
+          "total": 112500,
+          "quantity": 25,
+          "unit_price": 4500,
+          "description": "Lorem ipsum dolor sit amet"
+        },
+        {
+          "total": 148000,
+          "quantity": 40,
+          "unit_price": 3700,
+          "description": "Lorem ipsum dolor sit amet"
+        },
+        {
+          "total": 324000,
+          "quantity": 6,
+          "unit_price": 54000,
+          "description": "Lorem ipsum dolor sit amet"
+        },
+        {
+          "total": 240000,
+          "quantity": 2,
+          "unit_price": 120000,
+          "description": "Lorem ipsum dolor sit amet"
+        },
+        {
+          "total": 150000,
+          "quantity": 500,
+          "unit_price": 300,
+          "description": "Lorem ipsum dolor sit amet"
+        },
+        {
+          "total": 308750,
+          "quantity": 95,
+          "unit_price": 3250,
+          "description": "Lorem ipsum dolor sit amet"
+        },
+        {
+          "total": 57000,
+          "quantity": 30,
+          "unit_price": 1900,
+          "description": "Lorem ipsum dolor sit amet"
+        }
+      ],
+      "created_at": "2026-12-03T08:47:52.137Z"
+    },
+    "file": "invoice4.pdf",
+    "file_sha256": "dfb12dd786fc00f6c1f8fed5c7460572c889566a121941945678eb817340d755"
+  }
+]

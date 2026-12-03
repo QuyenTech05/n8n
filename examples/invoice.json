@@ -1,5 +1,5 @@
 {
-  "vendor": "Nova Tech",
+  "vendor": "Nova Tech Store Ltd.",
   "invoice_number": "#INV-2026-0842",
   "invoice_date": "2026-08-03",
   "currency": "USD",
@@ -14,8 +14,14 @@
     {
       "description": "Ergonomic Mechanical Keyboard",
       "quantity": 1,
-      "unit_price": 89.50,
-      "amount": 89.50
+      "unit_price": 89.5,
+      "amount": 89.5
+    },
+    {
+      "description": "Braided USB-C Fast Charging Cable (2m)",
+      "quantity": 2,
+      "unit_price": 12,
+      "amount": 24
     }
   ]
 }

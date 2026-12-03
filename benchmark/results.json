@@ -1,0 +1,73 @@
+{
+  "documents_scored": 3,
+  "documents_total": 3,
+  "fresh_successes": 1,
+  "fresh_attempts": 3,
+  "scores": [
+    {
+      "file": "invoices/invoice.pdf",
+      "source": "fresh",
+      "execution_id": 28,
+      "header_correct": 5,
+      "header_total": 5,
+      "item_correct": 12,
+      "item_total": 12,
+      "expected_rows": 3,
+      "actual_rows": 3
+    },
+    {
+      "file": "invoice3.pdf",
+      "source": "historical",
+      "execution_id": 27,
+      "header_correct": 5,
+      "header_total": 5,
+      "item_correct": 28,
+      "item_total": 28,
+      "expected_rows": 7,
+      "actual_rows": 7
+    },
+    {
+      "file": "invoice4.pdf",
+      "source": "historical",
+      "execution_id": 19,
+      "header_correct": 3,
+      "header_total": 3,
+      "item_correct": 28,
+      "item_total": 28,
+      "expected_rows": 7,
+      "actual_rows": 7
+    }
+  ],
+  "summary": {
+    "header_correct": 13,
+    "header_total": 13,
+    "item_correct": 68,
+    "item_total": 68,
+    "expected_rows": 17,
+    "actual_rows": 17,
+    "field_accuracy": 1.0
+  },
+  "fresh_requests": [
+    {
+      "file": "invoices/invoice.pdf",
+      "status": "success",
+      "http_status": 200,
+      "http_elapsed_seconds": 15.04125,
+      "error": null
+    },
+    {
+      "file": "invoice3.pdf",
+      "status": "error",
+      "http_status": 500,
+      "http_elapsed_seconds": 0.840885,
+      "error": "Gemini 429: daily free-tier request quota exceeded (20 requests/day for gemini-3-flash); webhook HTTP 500."
+    },
+    {
+      "file": "invoice4.pdf",
+      "status": "error",
+      "http_status": 500,
+      "http_elapsed_seconds": 0.716217,
+      "error": "Gemini 429: daily free-tier request quota exceeded (20 requests/day for gemini-3-flash); webhook HTTP 500."
+    }
+  ]
+}

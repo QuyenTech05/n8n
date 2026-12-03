@@ -1,0 +1,129 @@
+{
+  "invoices/invoice.pdf": {
+    "vendor": "Nova Tech Store Ltd.",
+    "invoice_number": "#INV-2026-0842",
+    "invoice_date": "2026-08-03",
+    "currency": "USD",
+    "total": 271.11,
+    "items": [
+      {
+        "description": "Wireless Noise-Canceling Headphones",
+        "quantity": 1,
+        "unit_price": 149.99,
+        "amount": 149.99
+      },
+      {
+        "description": "Ergonomic Mechanical Keyboard",
+        "quantity": 1,
+        "unit_price": 89.5,
+        "amount": 89.5
+      },
+      {
+        "description": "Braided USB-C Fast Charging Cable (2m)",
+        "quantity": 2,
+        "unit_price": 12,
+        "amount": 24
+      }
+    ]
+  },
+  "invoice3.pdf": {
+    "vendor": "Sample Company Ltd",
+    "invoice_number": "SAMPLE-0042",
+    "invoice_date": "2026-11-01",
+    "currency": "USD",
+    "total": 7168.78,
+    "items": [
+      {
+        "description": "Website design, home and pricing pages",
+        "quantity": 1,
+        "unit_price": 1800,
+        "amount": 1800
+      },
+      {
+        "description": "Development, per hour",
+        "quantity": 32,
+        "unit_price": 85,
+        "amount": 2720
+      },
+      {
+        "description": "Stock photos, license for 12 images",
+        "quantity": 12,
+        "unit_price": 9.5,
+        "amount": 114
+      },
+      {
+        "description": "Copywriting, per page",
+        "quantity": 6,
+        "unit_price": 120,
+        "amount": 720
+      },
+      {
+        "description": "Hosting, 12 months",
+        "quantity": 1,
+        "unit_price": 240,
+        "amount": 240
+      },
+      {
+        "description": "Domain name, 1 year",
+        "quantity": 2,
+        "unit_price": 14.99,
+        "amount": 29.98
+      },
+      {
+        "description": "Training session, half day",
+        "quantity": 1,
+        "unit_price": 350,
+        "amount": 350
+      }
+    ]
+  },
+  "invoice4.pdf": {
+    "invoice_number": "30984162",
+    "invoice_date": "2024-03-11",
+    "total": 1552837.5,
+    "items": [
+      {
+        "description": "Lorem ipsum dolor sit amet",
+        "quantity": 25,
+        "unit_price": 4500,
+        "amount": 112500
+      },
+      {
+        "description": "Lorem ipsum dolor sit amet",
+        "quantity": 40,
+        "unit_price": 3700,
+        "amount": 148000
+      },
+      {
+        "description": "Lorem ipsum dolor sit amet",
+        "quantity": 6,
+        "unit_price": 54000,
+        "amount": 324000
+      },
+      {
+        "description": "Lorem ipsum dolor sit amet",
+        "quantity": 2,
+        "unit_price": 120000,
+        "amount": 240000
+      },
+      {
+        "description": "Lorem ipsum dolor sit amet",
+        "quantity": 500,
+        "unit_price": 300,
+        "amount": 150000
+      },
+      {
+        "description": "Lorem ipsum dolor sit amet",
+        "quantity": 95,
+        "unit_price": 3250,
+        "amount": 308750
+      },
+      {
+        "description": "Lorem ipsum dolor sit amet",
+        "quantity": 30,
+        "unit_price": 1900,
+        "amount": 57000
+      }
+    ]
+  }
+}

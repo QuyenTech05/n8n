@@ -14,9 +14,11 @@
         0,
         0
       ],
-      "id": "1edd5183-ee10-47c5-bc45-72ad737aab7d",
+      "id": "7cb24c02-ee9c-4180-ac9e-e6bc0ba9716d",
       "name": "Webhook",
-      "webhookId": "ad779502-b76c-4ddf-9aa9-e5f145cf9b9a"
+      "webhookId": "77f39166-330b-4d37-a4df-384d9ee68c24",
+      "notes": "POST multipart/form-data: receive the PDF in binary property data.",
+      "notesInFlow": true
     },
     {
       "parameters": {
@@ -29,13 +31,15 @@
         208,
         0
       ],
-      "id": "ede58241-60d5-450d-a368-ac3164f6edc8",
-      "name": "Extract from File"
+      "id": "61ccf90b-0b6a-4e35-9fb4-f4108c3c8c58",
+      "name": "Extract from File",
+      "notes": "PDF operation reads the embedded text layer and returns text, numpages and metadata. Scanned PDFs require OCR.",
+      "notesInFlow": true
     },
     {
       "parameters": {
         "promptType": "define",
-        "text": "=Extract the following invoice.\n\nReturn ONLY a valid JSON object. Do not use Markdown or code fences.\n\nRequired JSON format:\n\n{\n  \"vendor\": \"\",\n  \"invoice_number\": \"\",\n  \"invoice_date\": \"\",\n  \"currency\": \"\",\n  \"total\": 0,\n  \"items\": []\n}\n\nInvoice:\n\n{{ $json.text }}",
+        "text": "=Extract the following invoice.\n\nReturn ONLY valid JSON.\n\nRequired JSON format:\n\n{\n  \"vendor\": \"\",\n  \"invoice_number\": \"\",\n  \"invoice_date\": \"\",\n  \"currency\": \"\",\n  \"total\": 0,\n  \"items\": []\n}\n\nInvoice:\n\n{{ $json.text }}",
         "messages": {
           "messageValues": []
         },
@@ -47,22 +51,10 @@
         416,
         0
       ],
-      "id": "d0f0e388-c7e7-48b2-ac3b-a7de8d3f4c0a",
-      "name": "Basic LLM Chain"
-    },
-    {
-      "parameters": {
-        "modelName": "models/gemini-3.6-flash",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1,
-      "position": [
-        416,
-        176
-      ],
-      "id": "62ee2bbb-1e6a-4a7f-8ed2-325fa973deec",
-      "name": "Google Gemini Chat Model"
+      "id": "94a88722-4eea-461c-8642-508bba4e38f0",
+      "name": "Basic LLM Chain",
+      "notes": "Inject $json.text into the invoice extraction prompt and call Gemini Cloud API for structured JSON.",
+      "notesInFlow": true
     },
     {
       "parameters": {
@@ -76,13 +68,13 @@
         1072,
         0
       ],
-      "id": "0fc36468-51ad-4de4-8306-b8b8b5dd276e",
+      "id": "4c9df8a6-08cf-45e5-bfa4-8101505bd0ad",
       "name": "Respond to Webhook"
     },
     {
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "={{ JSON.parse($json.text.trim().replace(/^```(?:json)?\\s*/i, \"\").replace(/\\s*```$/, \"\")) }}\n",
+        "jsonOutput": "=\n{{ JSON.parse(\n    $json.text\n        .trim()\n        .replace(/^```(?:json)?\\s*/i, '')\n        .replace(/\\s*```$/, '')\n        .trim()\n) }}\n",
         "options": {}
       },
       "type": "n8n-nodes-base.set",
@@ -91,14 +83,18 @@
         688,
         0
       ],
-      "id": "b6f7e94f-74f7-473b-a111-766fb51aa095",
-      "name": "Edit Fields"
+      "id": "04350dfe-095a-42b3-997f-eda779b3bd11",
+      "name": "Edit Fields",
+      "notes": "Strip optional Markdown code fences and parse the LLM output with JSON.parse.",
+      "notesInFlow": true
     },
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "CREATE TABLE IF NOT EXISTS invoices (\n    id SERIAL PRIMARY KEY,\n    vendor TEXT,\n    invoice_number TEXT,\n    invoice_date DATE,\n    currency TEXT,\n    total NUMERIC,\n    items JSONB,\n    created_at TIMESTAMP DEFAULT NOW()\n);",
-        "options": {}
+        "query": "\nINSERT INTO invoices (\n    vendor,\n    invoice_number,\n    invoice_date,\n    currency,\n    total,\n    items\n)\nVALUES (\n    $1, $2, $3, $4, $5, $6::jsonb\n)\nON CONFLICT (invoice_number)\nDO UPDATE SET\n    vendor = EXCLUDED.vendor,\n    invoice_date = EXCLUDED.invoice_date,\n    currency = EXCLUDED.currency,\n    total = EXCLUDED.total,\n    items = EXCLUDED.items\nRETURNING *;\n",
+        "options": {
+          "queryReplacement": "={{ [     $json.vendor,     $json.invoice_number,     $json.invoice_date || null,     $json.currency,     $json.total,     JSON.stringify($json.items) ] }}"
+        }
       },
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.7,
@@ -106,17 +102,24 @@
         896,
         0
       ],
-      "id": "527c91ee-b1c1-43d4-9844-08965c334af0",
-      "name": "Execute a SQL query",
-      "credentials": {
-        "postgres": {
-          "id": "PE2Zlew72JrQu83D",
-          "name": "Postgres account"
-        }
-      }
+      "id": "d69f999f-33b3-46c9-8345-a216f6a3689c",
+      "name": "Execute a SQL query"
+    },
+    {
+      "parameters": {
+        "modelName": "=models/gemini-3-flash-preview",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        208
+      ],
+      "id": "f8393adb-e32f-41da-aba6-1ec169b50e7c",
+      "name": "Google Gemini Chat Model"
     }
   ],
-  "pinData": {},
   "connections": {
     "Webhook": {
       "main": [
@@ -185,18 +188,15 @@
       ]
     }
   },
-  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
-    "availableInMCP": false
+    "availableInMCP": true
   },
-  "versionId": "747e63e7-cadc-4a78-9d65-c7a705816746",
+  "pinData": {},
+  "active": false,
   "meta": {
-    "templateCredsSetupCompleted": false,
-    "instanceId": "e64496b82fd4151ad602f302505edf0e5d4b9cf4dbd34439da761c232b97a4bc"
+    "templateCredsSetupCompleted": false
   },
-  "nodeGroups": [],
-  "id": "e8Aa2DnUgGRYf56O",
   "tags": []
 }
