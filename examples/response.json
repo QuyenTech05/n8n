@@ -1,0 +1,21 @@
+{
+  "vendor": "Nova Tech",
+  "invoice_number": "#INV-2026-0842",
+  "invoice_date": "2026-08-03",
+  "currency": "USD",
+  "total": 271.11,
+  "items": [
+    {
+      "description": "Wireless Noise-Canceling Headphones",
+      "quantity": 1,
+      "unit_price": 149.99,
+      "amount": 149.99
+    },
+    {
+      "description": "Ergonomic Mechanical Keyboard",
+      "quantity": 1,
+      "unit_price": 89.50,
+      "amount": 89.50
+    }
+  ]
+}

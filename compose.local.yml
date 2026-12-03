@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: invoice-postgres
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+
+    networks:
+      - n8n-network
+
+volumes:
+  postgres_data:
+
+networks:
+  n8n-network:
+    external: true
+    name: n8n_default
